@@ -19,12 +19,25 @@ export default defineSageConfig({
       "I’m a computer engineer working mainly on machine learning. I believe teaching is the best way to learn, so this site is where I share my notes along the way. Everything here is my own understanding, in my own words, mistakes and all. Even though I write my notes in English myself, it isn’t my first language, so I use AI to help with grammar and phrasing before sharing them here.",
   },
   nav: [
-    { path: "/posts", label: "Posts" },
     { path: "/about", label: "About" },
     { path: "/contact", label: "Contact" },
   ],
-  // Home and About come from src/pages/ instead of the theme.
-  routes: { exclude: ["/", "/about"] },
+  routes: {
+    exclude: [
+      // Home and About come from src/pages/ instead of the theme.
+      "/",
+      "/about",
+      // No posts for now: skip the post, archive, tag and series pages.
+      "/archives",
+      "/posts/[...page]",
+      "/posts/[...slug]",
+      "/posts/[...slug]/index.png",
+      "/series",
+      "/series/[series]",
+      "/tags",
+      "/tags/[tag]/[...page]",
+    ],
+  },
   // Giscus is set up in build step 6.
   comments: { provider: false },
   posts: { perPage: 8, perIndex: 6, scheduledPostMargin: 15 * 60 * 1000 },

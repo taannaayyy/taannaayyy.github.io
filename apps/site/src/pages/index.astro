@@ -1,19 +1,12 @@
 ---
-import { getCollection } from "astro:content";
-import IconArrowRight from "@sage/assets/icons/IconArrowRight.svg";
 import Layout from "@sage/layouts/Layout.astro";
 import Header from "@sage/components/Header.astro";
 import Footer from "@sage/components/Footer.astro";
 import Socials from "@sage/components/Socials.astro";
-import Card from "@sage/components/Card.astro";
-import { getSortedPosts } from "@sage/utils/getSortedPosts";
 import config from "@sage/config";
-import Section from "../components/Section.astro";
 import GithubActivity from "../components/GithubActivity.astro";
 
-const { home, site, posts: postsConfig } = config;
-
-const posts = getSortedPosts(await getCollection("posts"));
+const { home, site } = config;
 ---
 
 <Layout>
@@ -29,25 +22,6 @@ const posts = getSortedPosts(await getCollection("posts"));
           />
         </div>
       </section>
-
-      <Section id="latest-heading" label="Latest">
-        {posts.length > 0 ? (
-          <>
-            <ul>
-              {posts.slice(0, postsConfig.perIndex).map(post => (
-                <Card variant="h3" {...post} />
-              ))}
-            </ul>
-            <a href="/posts/" class="more text-accent">
-              All posts <IconArrowRight class="size-4" />
-            </a>
-          </>
-        ) : (
-          <p class="empty">
-            The first posts are on their way. Check back soon.
-          </p>
-        )}
-      </Section>
 
       <GithubActivity user="taannaayyy" />
     </div>
@@ -72,18 +46,5 @@ const posts = getSortedPosts(await getCollection("posts"));
     line-height: 1.55;
     color: color-mix(in oklab, var(--fg) 85%, var(--bg));
     text-wrap: pretty;
-  }
-  .empty {
-    margin-top: 1.25rem;
-    color: var(--fg-muted);
-  }
-  .more {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    margin-top: 1rem;
-  }
-  .more:hover {
-    text-decoration: underline;
   }
 </style>
